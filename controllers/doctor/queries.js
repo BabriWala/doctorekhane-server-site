@@ -40,7 +40,8 @@ const getAllDoctors = async (req, res, next) => { try {
     })) });
   }
   const sortOptions = {
-    top: { featured: -1, "professional.order": 1, ratingAverage: -1 },
+    order: { "professional.order": 1, _id: 1 },
+    top: { "professional.order": 1, featured: -1, ratingAverage: -1 },
     rating: { ratingAverage: -1, reviewCount: -1 }, experience: { "personalDetails.totalExperience": -1 },
     feeLow: { "professional.consultationFee": 1 }, feeHigh: { "professional.consultationFee": -1 }, newest: { createdAt: -1 },
   };
@@ -77,12 +78,12 @@ const getDoctorFilterOptions = async (_req, res, next) => { try {
 } catch (error) { next(error); } };
 
 const getDoctorsBySpecialization = async (req, res, next) => { try {
-  const doctors = await Doctor.find({ ...specialtyMatch(req.params.specialization), "professional.status": "Active" });
+  const doctors = await Doctor.find({ ...specialtyMatch(req.params.specialization), "professional.status": "Active" }).sort({ "professional.order": 1, _id: 1 });
   res.json(doctors);
 } catch (error) { next(error); } };
 
 const getDoctorsByChamberCity = async (req, res, next) => { try {
-  const doctors = await Doctor.find({ "chambers.address.city": { $regex: escapeRegex(req.params.city), $options: "i" }, "professional.status": "Active" });
+  const doctors = await Doctor.find({ "chambers.address.city": { $regex: escapeRegex(req.params.city), $options: "i" }, "professional.status": "Active" }).sort({ "professional.order": 1, _id: 1 });
   res.json(doctors);
 } catch (error) { next(error); } };
 

@@ -8,7 +8,7 @@ const personalDetailsSchema = new mongoose.Schema({
   lastName: { type: String, required: true },
   gender: { type: String, enum: ["Male", "Female", "Other"], required: true },
   dob: { type: Date },
-  phone: { type: String, required: true, unique: true },
+  phone: { type: String, required: true },
   email: { type: String, required: true, unique: true },
   profilePicture: { type: String },
   address: addressSchema,
