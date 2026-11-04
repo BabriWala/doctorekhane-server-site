@@ -1,9 +1,10 @@
 const BloodRequest = require("../models/BloodRequest");
 
 exports.createBloodRequest = async (req, res, next) => { try {
+  if (!String(req.body.district || "").trim()) return res.status(400).json({ success: false, message: "District is required" });
   const requiredDate = new Date(req.body.requiredDate);
   if (Number.isNaN(requiredDate.getTime()) || requiredDate < new Date(new Date().setHours(0,0,0,0))) return res.status(400).json({ success: false, message: "A valid required date is required" });
-  const request = await BloodRequest.create({ patientName: req.body.patientName, bloodGroup: req.body.bloodGroup, hospital: req.body.hospital, requiredDate, contactNumber: req.body.contactNumber, urgency: req.body.urgency });
+  const request = await BloodRequest.create({ patientName: req.body.patientName, bloodGroup: req.body.bloodGroup, hospital: req.body.hospital, district: req.body.district, requiredDate, contactNumber: req.body.contactNumber, urgency: req.body.urgency });
   res.status(201).json({ success: true, message: "Blood request submitted", data: request });
 } catch (error) { next(error); } };
 

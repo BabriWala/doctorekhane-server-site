@@ -10,7 +10,7 @@ exports.listBlogs = async (req, res, next) => { try {
   if (req.query.featured !== undefined) filter.featured = req.query.featured === "true";
   if (req.query.search) { const regex = new RegExp(escapeRegex(req.query.search), "i"); filter.$or = [{ title: regex }, { summary: regex }, { authorName: regex }, { tags: regex }]; }
   const [data, totalItems, categories] = await Promise.all([
-    Blog.find(filter).select("-content").sort({ featured: -1, publishedAt: -1, createdAt: -1 }).skip((page - 1) * limit).limit(limit).lean(),
+    Blog.find(filter).select("-content").sort({ order: 1, publishedAt: -1, _id: 1 }).skip((page - 1) * limit).limit(limit).lean(),
     Blog.countDocuments(filter), Blog.distinct("category", { status: "published" }),
   ]);
   res.json({ success: true, data, pagination: { currentPage: page, totalPages: Math.ceil(totalItems / limit), totalItems }, categories: categories.filter(Boolean).sort() });
@@ -22,7 +22,7 @@ exports.listAdminBlogs = async (req, res, next) => { try {
   if (["draft", "published", "archived"].includes(req.query.status)) filter.status = req.query.status;
   if (req.query.search) { const regex = new RegExp(escapeRegex(req.query.search), "i"); filter.$or = [{ title: regex }, { category: regex }, { authorName: regex }]; }
   const [data, totalItems] = await Promise.all([
-    Blog.find(filter).sort({ updatedAt: -1 }).skip((page - 1) * limit).limit(limit).lean(),
+    Blog.find(filter).sort({ order: 1, publishedAt: -1, _id: 1 }).skip((page - 1) * limit).limit(limit).lean(),
     Blog.countDocuments(filter),
   ]);
   res.json({ success: true, data, pagination: { currentPage: page, totalPages: Math.ceil(totalItems / limit), totalItems } });
@@ -35,12 +35,16 @@ exports.getBlog = async (req, res, next) => { try {
 } catch (error) { next(error); } };
 
 exports.createBlog = async (req, res, next) => { try {
+  if (req.body.order !== undefined && (!Number.isInteger(Number(req.body.order)) || Number(req.body.order) < 1)) return res.status(400).json({ message: "Order must be a positive whole number" });
   const slug = req.body.slug || `${slugify(req.body.title)}-${Date.now().toString(36)}`;
-  const blog = await Blog.create({ ...req.body, slug, publishedAt: req.body.status === "published" ? (req.body.publishedAt || new Date()) : req.body.publishedAt });
+  const last = await Blog.findOne({ order: { $exists: true } }).sort({ order: -1 }).select("order").lean();
+  const order = req.body.order ?? ((last?.order || 0) + 1);
+  const blog = await Blog.create({ ...req.body, order, slug, publishedAt: req.body.status === "published" ? (req.body.publishedAt || new Date()) : req.body.publishedAt });
   res.status(201).json({ success: true, data: blog });
 } catch (error) { next(error); } };
 
 exports.updateBlog = async (req, res, next) => { try {
+  if (req.body.order !== undefined && (!Number.isInteger(Number(req.body.order)) || Number(req.body.order) < 1)) return res.status(400).json({ message: "Order must be a positive whole number" });
   const update = { ...req.body }; if (update.status === "published" && !update.publishedAt) update.publishedAt = new Date();
   const blog = await Blog.findByIdAndUpdate(req.params.id, update, { new: true, runValidators: true });
   if (!blog) return res.status(404).json({ success: false, message: "Article not found" });

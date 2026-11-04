@@ -5,6 +5,7 @@ const addressSchema = new mongoose.Schema({
   // street: { type: String },
   // city: { type: String, required: true },
   address: { type: String },
+  district: { type: String, trim: true },
   street: { type: String },
   city: { type: String },
   state: { type: String },

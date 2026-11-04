@@ -14,6 +14,9 @@ const router = express.Router();
 //  QUERY ROUTES
 // ======================================
 // Get all donors (optional filters: bloodGroup, city, isActive)
+router.get("/admin", protect, adminOnly, getAllBloodDonors);
+router.get("/admin/:donorId", protect, adminOnly, getBloodDonorById);
+router.get("/active", getActiveBloodDonors);
 router.get("/", getAllBloodDonors);
 
 // Get single donor by ID
@@ -31,5 +34,4 @@ router.get(
 router.get("/city/:city", getBloodDonorsByCity);
 
 // Get active donors
-router.get("/active", getActiveBloodDonors);
 module.exports = router;

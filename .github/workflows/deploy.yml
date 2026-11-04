@@ -39,6 +39,8 @@ jobs:
             # Allow shared clinic contact numbers on doctor profiles
             node scripts/allow-shared-doctor-phones.js
 
+            node scripts/migrate-blog-order.js
+
             # Restart PM2 process
             pm2 restart doctorekhane-server-site
 

@@ -13,16 +13,20 @@ const getAllBloodDonors = async (req, res) => {
     const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 12, 1), 100);
     const skip = (page - 1) * limit;
 
-    let filter = {};
+    const isAdmin = ["admin", "superadmin"].includes(req.user?.account?.role);
+    let filter = isAdmin ? {} : { "donationInfo.isActive": true };
 
     if (bloodGroup) filter["basicInfo.bloodGroup"] = bloodGroup;
-    if (address) filter.$or = [{ "address.city": { $regex: address, $options: "i" } }, { "address.address": { $regex: address, $options: "i" } }];
+    if (address) {
+      const regex = { $regex: String(address).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), $options: "i" };
+      filter.$or = ["city", "address", "district", "street"].map(field => ({ ["address." + field]: regex }));
+    }
     if (search) {
       const regex = { $regex: String(search).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), $options: "i" };
-      const searchConditions = [{ "basicInfo.firstName": regex }, { "basicInfo.middleName": regex }, { "basicInfo.lastName": regex }, { "address.city": regex }, { "address.address": regex }];
+      const searchConditions = [{ "basicInfo.firstName": regex }, { "basicInfo.middleName": regex }, { "basicInfo.lastName": regex }, { "address.city": regex }, { "address.address": regex }, { "address.district": regex }, { "address.street": regex }];
       filter.$and = [{ $or: searchConditions }];
     }
-    if (isActive !== undefined)
+    if (isAdmin && isActive !== undefined)
       filter["donationInfo.isActive"] = isActive === "true";
     if (["now", "7days"].includes(req.query.availability)) {
       const cutoff = new Date(Date.now() + (req.query.availability === "7days" ? 7 : 0) * 86400000);
@@ -60,7 +64,8 @@ const getAllBloodDonors = async (req, res) => {
 const getBloodDonorById = async (req, res) => {
   try {
     const { donorId } = req.params;
-    const donor = await BloodDonor.findById(donorId);
+    const isAdmin = ["admin", "superadmin"].includes(req.user?.account?.role);
+    const donor = await BloodDonor.findOne({ _id: donorId, ...(!isAdmin ? { "donationInfo.isActive": true } : {}) });
     if (!donor) return res.status(404).json({ message: "Donor not found" });
 
     res.status(200).json({ success: true, donor });
@@ -92,7 +97,7 @@ const getBloodDonorsByBloodGroup = async (req, res) => {
 const getBloodDonorsByCity = async (req, res) => {
   try {
     const { city } = req.params;
-    const donors = await BloodDonor.find({ "address.city": city });
+    const donors = await BloodDonor.find({ "address.city": city, "donationInfo.isActive": true });
     res.status(200).json({ count: donors.length, donors });
   } catch (error) {
     console.error(error);

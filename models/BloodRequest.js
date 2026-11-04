@@ -4,6 +4,7 @@ const bloodRequestSchema = new mongoose.Schema({
   requestNumber: { type: String, unique: true, index: true },
   patientName: { type: String, required: true, trim: true, maxlength: 120 },
   bloodGroup: { type: String, enum: ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"], required: true, index: true },
+  district: { type: String, trim: true, maxlength: 120 },
   hospital: { type: String, required: true, trim: true, maxlength: 250 },
   requiredDate: { type: Date, required: true, index: true },
   contactNumber: { type: String, required: true, trim: true, maxlength: 30 },
