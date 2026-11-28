@@ -137,3 +137,15 @@ The application is ready for deployment with:
 ## License
 
 This project is licensed under the MIT License.
+
+## Manual English and Bengali translations
+
+Open **Admin → Languages & Translations** to search interface or published-content text, edit its English and Bengali versions, and save. Both versions are required; keep any `{{p0}}` placeholders intact. Concurrent edits are protected: reload an entry if another administrator saved it first.
+
+Superadmins can choose the default language. Visitors and staff can switch languages; their choice is remembered. Switching preserves entered form values. Phone numbers, email addresses, reference IDs, blood groups, and private patient-entered data retain their original values.
+
+Use **Refresh published content** after editing directory records or articles, then filter for missing translations. Public content is also refreshed automatically when the catalog is requested. Missing registered translations display a localized pending label rather than the other language. Only published, allowlisted public fields are registered; private patient records and contact identifiers are excluded. Unpublished content is removed from the content catalog.
+
+The built-in interface catalog includes both languages. No translation API or API key is required. Automatic translation integration is deferred. Existing production articles and profiles still need their alternate-language versions entered manually.
+
+Validate with `node scripts/check-translations.js` and `node scripts/test-translations.js`. When deploying this feature, deploy the API before the two clients. The clients contain a built-in interface catalog for temporary API outages.

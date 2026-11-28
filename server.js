@@ -108,6 +108,7 @@ app.use("/api/ambulance-requests", ambulanceRequestRoutes);
 app.use("/api/ambulance-page-settings", ambulancePageSettingsRoutes);
 app.use("/api/blood-requests", bloodRequestRoutes);
 app.use("/api/blogs", blogRoutes);
+app.use("/api/translations", require("./routes/translations"));
 app.use("/api/contact-inquiries", contactInquiryRoutes);
 app.use("/api/portal", require("./routes/portal"));
 

@@ -1,0 +1,23 @@
+const assert=require('node:assert/strict');const {startSandbox}=require('./test-sandbox');
+(async()=>{const sandbox=await startSandbox();try{
+ const request=async(path,method='GET',body,token)=>{const r=await fetch(sandbox.base+path,{method,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:body?JSON.stringify(body):undefined});return {status:r.status,...await r.json()}};
+ const login=await request('/auth/login','POST',{email:'admin@example.test',password:'TestOnly!12345'});const token=login.accessToken||login.token;assert.ok(token);
+ assert.equal((await request('/translations/settings')).status,401);
+ assert.equal((await request('/translations/settings','PUT',{defaultLanguage:'en'},token)).status,403);
+ await require('../models/User').updateOne({'personalDetails.email':'admin@example.test'},{$set:{'account.role':'superadmin'}});
+ const settings=await request('/translations/settings','GET',undefined,token);assert.equal(settings.coverage.interfaceMissing,0);assert.ok(settings.coverage.complete>1500);assert.equal(settings.enabled,true);
+ const catalog=await request('/translations/catalog');assert.equal(catalog.status,200);assert.ok(catalog.entries.some(e=>e.source==='Book an appointment'&&e.bn==='অ্যাপয়েন্টমেন্ট নিন'));
+ const service=require('../services/translation');const Translation=require('../models/Translation');await service.register([{source:'Hello {{p0}}',contexts:['test']}]);
+ assert.equal((await request('/translations/settings','PUT',{enabled:true},token)).status,409);
+ const entry=await Translation.findOne({key:service.keyFor('Hello {{p0}}')});
+ assert.equal((await request('/translations/'+entry.key,'PUT',{en:'Hello',bn:'হ্যালো',revision:entry.revision},token)).status,400);
+ assert.equal((await request('/translations/'+entry.key,'PUT',{en:'Welcome {{p0}}',bn:'স্বাগতম {{p0}}',revision:entry.revision},token)).status,200);
+ assert.equal((await request('/translations/'+entry.key,'PUT',{en:'Hello {{p0}}',bn:'হ্যালো {{p0}}',revision:entry.revision},token)).status,409);
+ await service.register([{source:'Hello {{p0}}',en:'Reset {{p0}}',bn:'পরিবর্তন {{p0}}'}]);assert.equal((await Translation.findById(entry._id)).bn,'স্বাগতম {{p0}}');
+ assert.equal((await request('/translations/settings','PUT',{enabled:true,defaultLanguage:'en'},token)).status,200);assert.equal((await request('/translations/catalog')).defaultLanguage,'en');
+ const filtered=await request('/translations?search=Hello&page=1','GET',undefined,token);assert.ok(filtered.data.some(x=>x.key===entry.key));assert.ok(filtered.pagination.totalPages>=1);
+ await sandbox.doctor.updateOne({$set:{'professional.nidNumber':'PRIVATE-NID','professional.licenseNumber':'PRIVATE-LICENSE'}});
+ const {scanContent}=require('../services/translation-content');await scanContent();assert.equal(await Translation.countDocuments({source:/PRIVATE/}),0);assert.equal(await Translation.countDocuments({source:'01700000001'}),0);
+ const name=await Translation.findOne({source:'Demo Cardiologist'});assert.ok(name);assert.equal(name.scope,'content');await sandbox.doctor.updateOne({$set:{'professional.status':'Inactive'}});await scanContent();assert.equal(await Translation.countDocuments({_id:name._id}),0);
+ console.log('PASS manual localization API: complete built-in catalog, authorization, default language, missing-translation guard, interpolation validation, conflict detection, edit persistence, search, public-only content and unpublish cleanup');
+ }finally{await sandbox.close();}})().catch(e=>{console.error(e);process.exitCode=1});
