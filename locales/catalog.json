@@ -13834,5 +13834,533 @@
     "contexts": [
       "blog links"
     ]
+  },
+  {
+    "source": "Bilingual content",
+    "en": "Bilingual content",
+    "bn": "দুই ভাষায় তথ্য",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Bengali translations",
+    "en": "Bengali translations",
+    "bn": "বাংলা অনুবাদ",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Enter the original details above, then add both language versions here. Translations are saved with this form. Leave untouched fields for later.",
+    "en": "Enter the original details above, then add both language versions here. Translations are saved with this form. Leave untouched fields for later.",
+    "bn": "উপরে মূল তথ্য লিখুন, তারপর এখানে ইংরেজি ও বাংলা সংস্করণ যোগ করুন। ফর্ম সংরক্ষণের সঙ্গে অনুবাদও সংরক্ষিত হবে। চাইলে কিছু তথ্যের অনুবাদ পরে যোগ করতে পারবেন।",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Start entering content above to add its Bengali translation.",
+    "en": "Start entering content above to add its Bengali translation.",
+    "bn": "বাংলা অনুবাদ যোগ করতে উপরে তথ্য লেখা শুরু করুন।",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Needs translation",
+    "en": "Needs translation",
+    "bn": "অনুবাদ বাকি",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Complete",
+    "en": "Complete",
+    "bn": "সম্পূর্ণ",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Page or section",
+    "en": "Page or section",
+    "bn": "পৃষ্ঠা বা বিভাগ",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "All pages and sections",
+    "en": "All pages and sections",
+    "bn": "সব পৃষ্ঠা ও বিভাগ",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Website content",
+    "en": "Website content",
+    "bn": "ওয়েবসাইটের তথ্য",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Shared text",
+    "en": "Shared text",
+    "bn": "সাধারণ লেখা",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Choose a page or section to find its text. You can also add Bengali translations directly while editing content.",
+    "en": "Choose a page or section to find its text. You can also add Bengali translations directly while editing content.",
+    "bn": "লেখা খুঁজতে পৃষ্ঠা বা বিভাগ বেছে নিন। তথ্য যোগ বা সম্পাদনার সময়ও সরাসরি বাংলা অনুবাদ দিতে পারবেন।",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Invalid translation fields.",
+    "en": "Invalid translation fields.",
+    "bn": "অনুবাদের তথ্য সঠিক নয়।",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Full name",
+    "en": "Full name",
+    "bn": "পুরো নাম",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Degrees",
+    "en": "Degrees",
+    "bn": "ডিগ্রিসমূহ",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Chamber name",
+    "en": "Chamber name",
+    "bn": "চেম্বারের নাম",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Hospital name",
+    "en": "Hospital name",
+    "bn": "হাসপাতালের নাম",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Driver name",
+    "en": "Driver name",
+    "bn": "চালকের নাম",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Safety tips",
+    "en": "Safety tips",
+    "bn": "নিরাপত্তা পরামর্শ",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Blood donors",
+    "en": "Blood donors",
+    "bn": "রক্তদাতা",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Ambulance page",
+    "en": "Ambulance page",
+    "bn": "অ্যাম্বুলেন্স পৃষ্ঠা",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Ambulance Settings",
+    "en": "Ambulance Settings",
+    "bn": "অ্যাম্বুলেন্স পৃষ্ঠার সেটিংস",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Api",
+    "en": "Api",
+    "bn": "সার্ভারের বার্তা",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Auth Guard",
+    "en": "Auth Guard",
+    "bn": "প্রবেশাধিকার",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Blog",
+    "en": "Blog",
+    "bn": "ব্লগ",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Blog Links",
+    "en": "Blog Links",
+    "bn": "ব্লগের লিংক",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Blogs",
+    "en": "Blogs",
+    "bn": "ব্লগ",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Blood Request",
+    "en": "Blood Request",
+    "bn": "রক্তের অনুরোধ",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Carousel",
+    "en": "Carousel",
+    "bn": "ছবির স্লাইড",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Common",
+    "en": "Common",
+    "bn": "সাধারণ",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Confirm Dialog",
+    "en": "Confirm Dialog",
+    "bn": "নিশ্চিতকরণ বার্তা",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Contact Widget",
+    "en": "Contact Widget",
+    "bn": "যোগাযোগের সহায়তা",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Create",
+    "en": "Create",
+    "bn": "নতুন তথ্য যোগ",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Data Table",
+    "en": "Data Table",
+    "bn": "তথ্য তালিকা",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Date Select",
+    "en": "Date Select",
+    "bn": "তারিখ নির্বাচন",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Dialog",
+    "en": "Dialog",
+    "bn": "পপআপ",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Doctor Accounts",
+    "en": "Doctor Accounts",
+    "bn": "ডাক্তারের অ্যাকাউন্ট",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Doctor Actions",
+    "en": "Doctor Actions",
+    "bn": "ডাক্তারের সঙ্গে যোগাযোগ",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Doctor Bottom Nav",
+    "en": "Doctor Bottom Nav",
+    "bn": "ডাক্তারের মোবাইল মেনু",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Doctor Profile Editor",
+    "en": "Doctor Profile Editor",
+    "bn": "ডাক্তারের প্রোফাইল সম্পাদনা",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Entity Actions",
+    "en": "Entity Actions",
+    "bn": "তথ্য ব্যবস্থাপনা",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "File Upload",
+    "en": "File Upload",
+    "bn": "ফাইল আপলোড",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Footer",
+    "en": "Footer",
+    "bn": "পৃষ্ঠার নিচের অংশ",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Header",
+    "en": "Header",
+    "bn": "পৃষ্ঠার ওপরের অংশ",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Home",
+    "en": "Home",
+    "bn": "হোম",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Inquiries",
+    "en": "Inquiries",
+    "bn": "জিজ্ঞাসা",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Loading",
+    "en": "Loading",
+    "bn": "লোড হচ্ছে",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Login",
+    "en": "Login",
+    "bn": "লগইন",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Network",
+    "en": "Network",
+    "bn": "সংযোগের বার্তা",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Not Found",
+    "en": "Not Found",
+    "bn": "পৃষ্ঠা পাওয়া যায়নি",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Pagination Bar",
+    "en": "Pagination Bar",
+    "bn": "তালিকার পৃষ্ঠা নির্বাচন",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Portal Shell",
+    "en": "Portal Shell",
+    "bn": "পোর্টালের মেনু",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Portal Workspace",
+    "en": "Portal Workspace",
+    "bn": "পোর্টালের কার্যক্রম",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Record Labels",
+    "en": "Record Labels",
+    "bn": "তথ্যের শিরোনাম",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Record View",
+    "en": "Record View",
+    "bn": "তথ্যের বিস্তারিত",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Request Tracker",
+    "en": "Request Tracker",
+    "bn": "অনুরোধের অবস্থা",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Sheet",
+    "en": "Sheet",
+    "bn": "পাশের প্যানেল",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Signup",
+    "en": "Signup",
+    "bn": "নিবন্ধন",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Similar Doctors",
+    "en": "Similar Doctors",
+    "bn": "একই বিশেষজ্ঞতার ডাক্তার",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Site Contact",
+    "en": "Site Contact",
+    "bn": "ওয়েবসাইটের যোগাযোগ",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Time Input",
+    "en": "Time Input",
+    "bn": "সময় নির্বাচন",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Topbar",
+    "en": "Topbar",
+    "bn": "ওপরের মেনু",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Track",
+    "en": "Track",
+    "bn": "অবস্থা দেখুন",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Validation",
+    "en": "Validation",
+    "bn": "তথ্য যাচাই",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Display Name",
+    "en": "Display Name",
+    "bn": "প্রদর্শিত নাম",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Reload saved translations",
+    "en": "Reload saved translations",
+    "bn": "সংরক্ষিত অনুবাদ আবার লোড করুন",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
+  },
+  {
+    "source": "Reload saved translations and discard unsaved translation edits?",
+    "en": "Reload saved translations and discard unsaved translation edits?",
+    "bn": "সংরক্ষণ না করা অনুবাদ বাদ দিয়ে আগের সংরক্ষিত অনুবাদ লোড করবেন?",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/languages/page.jsx"
+    ]
   }
 ]

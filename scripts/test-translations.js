@@ -19,5 +19,18 @@ const assert=require('node:assert/strict');const {startSandbox}=require('./test-
  await sandbox.doctor.updateOne({$set:{'professional.nidNumber':'PRIVATE-NID','professional.licenseNumber':'PRIVATE-LICENSE'}});
  const {scanContent}=require('../services/translation-content');await scanContent();assert.equal(await Translation.countDocuments({source:/PRIVATE/}),0);assert.equal(await Translation.countDocuments({source:'01700000001'}),0);
  const name=await Translation.findOne({source:'Demo Cardiologist'});assert.ok(name);assert.equal(name.scope,'content');await sandbox.doctor.updateOne({$set:{'professional.status':'Inactive'}});await scanContent();assert.equal(await Translation.countDocuments({_id:name._id}),0);
+ const draftSource='Unpublished bilingual article';
+ const payload={group:'Blogs',entries:[{source:draftSource,en:draftSource,bn:'অপ্রকাশিত দ্বিভাষিক নিবন্ধ'}]};
+ assert.equal((await request('/translations/content','POST',payload)).status,401);
+ const created=await request('/translations/content','POST',payload,token);assert.equal(created.status,200);assert.equal(created.data[0].revision,1);
+ assert.equal((await request('/translations/catalog')).entries.some(e=>e.source===draftSource),false);
+ await scanContent();assert.ok(await Translation.findOne({source:draftSource}),'Keep manually edited drafts');
+ assert.equal((await request('/translations/content','POST',payload,token)).status,409);
+ const lookup=await request('/translations/lookup','POST',{sources:[draftSource]},token);assert.equal(lookup.data[0].bn,'অপ্রকাশিত দ্বিভাষিক নিবন্ধ');
+ const groupEntries=await request('/translations?group=Blogs','GET',undefined,token);assert.ok(groupEntries.data.some(e=>e.source===draftSource));assert.ok(groupEntries.data.every(e=>e.locations.includes('Blogs')));
+ const groups=await request('/translations/groups','GET',undefined,token);assert.ok(groups.data.includes('Blogs'));assert.ok(groups.data.every(g=>!g.includes('.jsx')&&!g.includes('doctorekhane-')));
+ await sandbox.doctor.updateOne({$set:{'professional.status':'Active','personalDetails.about':draftSource}});await scanContent();assert.ok((await request('/translations/catalog')).entries.some(e=>e.source===draftSource));
+ await sandbox.doctor.updateOne({$set:{'professional.status':'Inactive'}});await scanContent();assert.equal((await request('/translations/catalog')).entries.some(e=>e.source===draftSource),false);assert.ok(await Translation.findOne({source:draftSource}));
+ console.log('PASS inline bilingual drafts, lookup, conflicts, grouping and publication privacy');
  console.log('PASS manual localization API: complete built-in catalog, authorization, default language, missing-translation guard, interpolation validation, conflict detection, edit persistence, search, public-only content and unpublish cleanup');
  }finally{await sandbox.close();}})().catch(e=>{console.error(e);process.exitCode=1});

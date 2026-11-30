@@ -4,6 +4,7 @@ const schema = new mongoose.Schema({
   source: { type: String, required: true },
   scope: { type: String, enum: ['interface', 'content'], required: true },
   contexts: [String],
+  published: { type: Boolean, default: false },
   en: { type: String, default: '' },
   bn: { type: String, default: '' },
   edited: { en: { type: Boolean, default: false }, bn: { type: Boolean, default: false } },

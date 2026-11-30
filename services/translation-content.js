@@ -3,8 +3,8 @@ const Translation = require('../models/Translation');
 // Only published directory/editorial fields are registered for manual translation.
 // Patient records, messages, contact details, account data and private notes are excluded.
 const definitions = [
-  ['Doctor', { 'professional.status': 'Active' }, ['personalDetails.firstName', 'personalDetails.middleName', 'personalDetails.lastName', 'personalDetails.about', 'professional.allDegrees', 'professional.position', 'professional.department', 'professional.field', 'specialization.field', 'specialization.description', 'education.degree', 'education.institution', 'experience.hospitalName', 'experience.role', 'chambers.chamberName', 'chambers.address.city', 'chambers.address.state', 'chambers.address.street', 'languages', 'services', 'conditionsTreated']],
-  ['Hospital', { 'basicInfo.status': 'Active' }, ['basicInfo.name', 'basicInfo.type', 'basicInfo.description', 'basicInfo.services', 'basicInfo.facilities', 'basicInfo.insurance', 'basicInfo.accreditations', 'departments.name', 'address.city', 'address.state', 'address.street', 'address.address']],
+  ['Doctor', { 'professional.status': 'Active' }, ['personalDetails.firstName', 'personalDetails.middleName', 'personalDetails.lastName', 'personalDetails.about', 'professional.allDegrees', 'professional.position', 'professional.department', 'professional.field', 'specialization.field', 'specialization.description', 'education.degree', 'education.institution', 'experience.hospitalName', 'experience.role', 'chambers.chamberName', 'chambers.address.city', 'chambers.address.state', 'chambers.address.street', 'chambers.address.country', 'languages', 'services', 'conditionsTreated']],
+  ['Hospital', { 'basicInfo.status': 'Active' }, ['basicInfo.name', 'basicInfo.type', 'basicInfo.description', 'basicInfo.services', 'basicInfo.facilities', 'basicInfo.insurance', 'basicInfo.accreditations', 'departments.name', 'departments.services', 'address.city', 'address.state', 'address.country', 'address.district', 'address.street', 'address.address']],
   ['Blog', { status: 'published' }, ['title', 'summary', 'content', 'category', 'tags', 'authorName']],
   ['Ambulance', {}, ['basicInfo.driverName', 'basicInfo.type', 'address.city', 'address.district', 'address.state', 'address.address']],
   ['BloodDonor', { 'donationInfo.isActive': true }, ['basicInfo.firstName', 'basicInfo.middleName', 'basicInfo.lastName', 'address.city', 'address.district', 'address.street', 'address.state', 'address.address']],
@@ -33,7 +33,9 @@ async function scanContent() {
       await register(entries, 'content'); count += entries.length;
     }
   }
-  await Translation.deleteMany({ scope: 'content', key: { $nin: [...activeKeys] } });
+  await Translation.updateMany({ scope: 'content', key: { $in: [...activeKeys] } }, { $set: { published: true } });
+  await Translation.updateMany({ scope: 'content', key: { $nin: [...activeKeys] } }, { $set: { published: false } });
+  await Translation.deleteMany({ scope: 'content', published: false, 'edited.en': { $ne: true }, 'edited.bn': { $ne: true } });
   return count;
 }
 let running, lastScan = 0;

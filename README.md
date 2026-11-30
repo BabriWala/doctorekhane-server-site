@@ -149,3 +149,11 @@ Use **Refresh published content** after editing directory records or articles, t
 The built-in interface catalog includes both languages. No translation API or API key is required. Automatic translation integration is deferred. Existing production articles and profiles still need their alternate-language versions entered manually.
 
 Validate with `node scripts/check-translations.js` and `node scripts/test-translations.js`. When deploying this feature, deploy the API before the two clients. The clients contain a built-in interface catalog for temporary API outages.
+
+### Bilingual content entry and organized translations
+
+Doctor, hospital, blog, ambulance, blood-donor, and ambulance-page forms now include a **Bengali translations** section. Enter the original fields, open the matching field in that section, and enter English and Bengali versions before saving the normal form. Lists and blog paragraphs have separate labeled entries. Existing translations are loaded automatically. Identity/contact numbers, dates, fees and other machine values are not translated. If both parts of a name have translations, an unedited full-name translation can be assembled automatically.
+
+Translation changes are saved first as private drafts; the content form then saves its original fields. A validation error in the original form does not erase the translation draft. Published-content scanning controls what appears in the public catalog. Manually edited translations are retained when content is unpublished, but hidden publicly, so republishing restores them. Identical original text shares one translation across records.
+
+In Languages & Translations, use **Page or section**, search, and **Missing translations only** together. Entries show readable locations and completion status instead of source-code paths. Static page text remains editable there; public content can also be translated directly in its content form.
