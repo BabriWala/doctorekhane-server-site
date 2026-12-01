@@ -14362,5 +14362,13 @@
     "contexts": [
       "doctorekhane-admin-site/app/admin/languages/page.jsx"
     ]
+  },
+  {
+    "source": "Add a separate chamber for each visit. The same day can have different chambers with their own start and end times.",
+    "en": "Add a separate chamber for each visit. The same day can have different chambers with their own start and end times.",
+    "bn": "প্রতিটি চেম্বারের জন্য আলাদা সময়সূচি যোগ করুন। একই দিনে একাধিক চেম্বার রাখা যাবে এবং প্রতিটির শুরু ও শেষের সময় আলাদা করে নির্ধারণ করা যাবে।",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/doctors/[id]/edit/ChambersTab.jsx"
+    ]
   }
 ]
