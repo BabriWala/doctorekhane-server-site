@@ -21,7 +21,12 @@ const chamberSlotSchema = new mongoose.Schema({
   chamberName: { type: String, required: true },
   address: addressSchema,
   contactNumber: String,
+  leaveFrom: { type: String, default: '' },
+  leaveTo: { type: String, default: '' },
   order: { type: Number, default: 1 }, // slot sorting
+});
+chamberSlotSchema.pre('validate', function () {
+  if (!require('../../utils/chamberLeave').validLeave(this)) this.invalidate('leaveTo', 'Choose a valid leave start and end date.');
 });
 
 module.exports = { chamberSlotSchema };

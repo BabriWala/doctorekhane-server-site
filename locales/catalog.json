@@ -14370,5 +14370,77 @@
     "contexts": [
       "doctorekhane-admin-site/app/admin/doctors/[id]/edit/ChambersTab.jsx"
     ]
+  },
+  {
+    "source": "Chamber leave",
+    "en": "Chamber leave",
+    "bn": "চেম্বারের ছুটি",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/doctors/[id]/edit/ChambersTab.jsx"
+    ]
+  },
+  {
+    "source": "Leave from",
+    "en": "Leave from",
+    "bn": "ছুটি শুরু",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/doctors/[id]/edit/ChambersTab.jsx"
+    ]
+  },
+  {
+    "source": "Leave until",
+    "en": "Leave until",
+    "bn": "ছুটি শেষ",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/doctors/[id]/edit/ChambersTab.jsx"
+    ]
+  },
+  {
+    "source": "Clear leave dates",
+    "en": "Clear leave dates",
+    "bn": "ছুটির তারিখ মুছুন",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/doctors/[id]/edit/ChambersTab.jsx"
+    ]
+  },
+  {
+    "source": "On leave",
+    "en": "On leave",
+    "bn": "ছুটিতে আছেন",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/doctors/[id]/edit/ChambersTab.jsx"
+    ]
+  },
+  {
+    "source": "On leave from {{p0}} to {{p1}}",
+    "en": "On leave from {{p0}} to {{p1}}",
+    "bn": "{{p0}} থেকে {{p1}} পর্যন্ত ছুটিতে আছেন",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/doctors/[id]/edit/ChambersTab.jsx"
+    ]
+  },
+  {
+    "source": "Upcoming leave: {{p0}} to {{p1}}",
+    "en": "Upcoming leave: {{p0}} to {{p1}}",
+    "bn": "আসন্ন ছুটি: {{p0}} থেকে {{p1}} পর্যন্ত",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/doctors/[id]/edit/ChambersTab.jsx"
+    ]
+  },
+  {
+    "source": "Choose a valid leave start and end date.",
+    "en": "Choose a valid leave start and end date.",
+    "bn": "ছুটি শুরুর ও শেষের সঠিক তারিখ দিন।",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/doctors/[id]/edit/ChambersTab.jsx"
+    ]
+  },
+  {
+    "source": "During leave, the schedule is hidden and new bookings are blocked. Both dates are included. Existing appointments are unchanged.",
+    "en": "During leave, the schedule is hidden and new bookings are blocked. Both dates are included. Existing appointments are unchanged.",
+    "bn": "ছুটির সময় সময়সূচি দেখানো হবে না এবং নতুন অ্যাপয়েন্টমেন্ট নেওয়া যাবে না। শুরু ও শেষের দিনও ছুটির অন্তর্ভুক্ত। আগে নেওয়া অ্যাপয়েন্টমেন্ট অপরিবর্তিত থাকবে।",
+    "contexts": [
+      "doctorekhane-admin-site/app/admin/doctors/[id]/edit/ChambersTab.jsx"
+    ]
   }
 ]

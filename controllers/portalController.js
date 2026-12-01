@@ -55,7 +55,7 @@ exports.updateProfile = wrap(async (req, res) => {
     if (!Array.isArray(req.body.chambers) || req.body.chambers.length > 50) return fail(res, 400, 'Provide at most 50 chamber schedules');
     const { minutes } = require('../utils/appointmentSlots');
     if (req.body.chambers.some(c => !Number.isFinite(minutes(c.from)) || !Number.isFinite(minutes(c.to)) || minutes(c.to) <= minutes(c.from))) return fail(res, 400, 'Chamber closing time must be later than opening time');
-    doctor.chambers = req.body.chambers.map(c => ({ ...(c._id ? {_id:c._id} : {}), day:c.day, from:c.from, to:c.to, chamberName:c.chamberName, contactNumber:c.contactNumber, address:c.address }));
+    doctor.chambers = req.body.chambers.map(c => ({ ...(c._id ? {_id:c._id} : {}), leaveFrom: doctor.chambers.id(c._id)?.leaveFrom || '', leaveTo: doctor.chambers.id(c._id)?.leaveTo || '', day:c.day, from:c.from, to:c.to, chamberName:c.chamberName, contactNumber:c.contactNumber, address:c.address }));
   }
   await doctor.save(); res.json({ success: true, data: doctor });
 });
