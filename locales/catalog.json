@@ -14442,5 +14442,21 @@
     "contexts": [
       "doctorekhane-admin-site/app/admin/doctors/[id]/edit/ChambersTab.jsx"
     ]
+  },
+  {
+    "source": "New patient fee",
+    "en": "New patient fee",
+    "bn": "নতুন রোগীর ফি",
+    "contexts": [
+      "doctorekhane-main-site/app/doctor/[slug]/page.js"
+    ]
+  },
+  {
+    "source": "Old patient fee",
+    "en": "Old patient fee",
+    "bn": "পুরোনো রোগীর ফি",
+    "contexts": [
+      "doctorekhane-main-site/app/doctor/[slug]/page.js"
+    ]
   }
 ]
