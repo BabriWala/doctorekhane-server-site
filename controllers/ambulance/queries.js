@@ -12,7 +12,7 @@ const getAllAmbulances = async (req, res) => {
     const limit = parseInt(req.query.limit, 10) || 10;
     const skip = (page - 1) * limit;
 
-    const filter = {};
+    const filter = { hiddenDemo: { $ne: true } };
 
     if (type) filter["basicInfo.type"] = type;
     if (address) filter["address.address"] = address;
@@ -55,7 +55,7 @@ const getAllAmbulances = async (req, res) => {
 const getAmbulanceById = async (req, res) => {
   try {
     const { ambulanceId } = req.params;
-    const ambulance = await Ambulance.findById(ambulanceId);
+    const ambulance = await Ambulance.findOne({ _id: ambulanceId, hiddenDemo: { $ne: true } });
 
     if (!ambulance)
       return res
@@ -77,7 +77,7 @@ const getAmbulanceById = async (req, res) => {
 const getAmbulancesByType = async (req, res) => {
   try {
     const { type } = req.params;
-    const ambulances = await Ambulance.find({ "basicInfo.type": type });
+    const ambulances = await Ambulance.find({ hiddenDemo: { $ne: true }, "basicInfo.type": type });
 
     res.status(200).json({ success: true, ambulances });
   } catch (error) {
@@ -100,7 +100,7 @@ const getAmbulancesByAddress = async (req, res) => {
         .json({ success: false, message: "address is required" });
     }
 
-    const ambulances = await Ambulance.find({
+    const ambulances = await Ambulance.find({ hiddenDemo: { $ne: true },
       "address.address": { $regex: address, $options: "i" },
     });
 
@@ -117,7 +117,7 @@ const getAmbulancesByAddress = async (req, res) => {
 // ======================================
 const getAvailableAmbulances = async (req, res) => {
   try {
-    const ambulances = await Ambulance.find({
+    const ambulances = await Ambulance.find({ hiddenDemo: { $ne: true },
       "availability.isAvailable": true,
     });
     res.status(200).json({ success: true, ambulances });

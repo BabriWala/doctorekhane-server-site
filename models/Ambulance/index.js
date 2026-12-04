@@ -12,6 +12,7 @@ const { ambulanceAddressSchema } = require("./ambulanceAddressSchema");
 // ==========================
 const ambulanceSchema = new mongoose.Schema(
   {
+    hiddenDemo: { type: Boolean, default: false },
     basicInfo: ambulanceBasicInfoSchema,
     address: ambulanceAddressSchema,
     contact: ambulanceContactSchema,

@@ -20,9 +20,10 @@ const updateProfessional = async (req, res) => {
     const doctor = await Doctor.findById(doctorId);
     if (!doctor) return res.status(404).json({ message: "Doctor not found" });
 
+    if (req.body.verified !== undefined && typeof req.body.verified !== "boolean") return res.status(400).json({ message: "Verified must be a boolean" });
     const prof = doctor.professional || (doctor.professional = {});
 
-    const updates = { allDegrees, position, department, field, consultationFee, consultationFeeNew, status, order, licenseNumber, nidNumber };
+    const updates = { verified: req.body.verified, allDegrees, position, department, field, consultationFee, consultationFeeNew, status, order, licenseNumber, nidNumber };
     Object.entries(updates).forEach(([key, value]) => {
       if (value !== undefined) prof[key] = value;
     });

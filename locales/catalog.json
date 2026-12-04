@@ -14458,5 +14458,13 @@
     "contexts": [
       "doctorekhane-main-site/app/doctor/[slug]/page.js"
     ]
+  },
+  {
+    "source": "Verified by admin",
+    "en": "Verified by admin",
+    "bn": "অ্যাডমিন কর্তৃক যাচাইকৃত",
+    "contexts": [
+      "Doctors"
+    ]
   }
 ]

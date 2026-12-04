@@ -2,6 +2,7 @@ const mongoose = require("mongoose");
 
 // --- Professional Schema ---
 const professionalSchema = new mongoose.Schema({
+  verified: { type: Boolean, default: false },
   allDegrees: { type: String, trim: true, default: "" },
   position: { type: String }, // e.g. Senior Consultant
   department: { type: String },

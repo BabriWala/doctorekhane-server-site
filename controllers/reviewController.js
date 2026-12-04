@@ -65,7 +65,7 @@ exports.listForModeration = async (req, res, next) => { try {
 
 exports.moderateReview = async (req, res, next) => { try {
   if (!["approved", "rejected"].includes(req.body.status)) return res.status(400).json({ success: false, message: "Status must be approved or rejected" });
-  const review = await Review.findByIdAndUpdate(req.params.reviewId, { status: req.body.status, verified: req.body.verified === true }, { new: true });
+  const review = await Review.findByIdAndUpdate(req.params.reviewId, { status: req.body.status, moderatedBy: req.user._id, moderatedAt: new Date(), verified: req.body.verified === true }, { new: true });
   if (!review) return res.status(404).json({ success: false, message: "Review not found" });
   await refreshRating(review.targetType, review.target);
   res.json({ success: true, data: review });

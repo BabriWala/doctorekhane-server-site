@@ -1,4 +1,5 @@
 const { specialtyName, specialtyMatch } = require("../../utils/specialties");
+const Translation = require("../../models/Translation");
 const mongoose = require("mongoose");
 const Doctor = require("../../models/Doctor");
 
@@ -13,7 +14,12 @@ const getAllDoctors = async (req, res, next) => { try {
   else if (["Active", "Inactive"].includes(req.query.status)) match["professional.status"] = req.query.status;
   if (req.query.department) match["professional.department"] = req.query.department;
   if (req.query.field) match["professional.field"] = req.query.field;
-  if (req.query.specialization?.trim()) match.$and = [specialtyMatch(req.query.specialization)];
+  if (req.query.specialization?.trim()) {
+    const value = req.query.specialization.trim();
+    const exact = new RegExp("^" + escapeRegex(value) + "$", "i");
+    const entries = await Translation.find({ published: true, $or: [{ en: exact }, { bn: exact }] }).select("source").limit(20).lean();
+    match.$and = [{ $or: [value, ...entries.map(entry => entry.source)].map(specialtyMatch) }];
+  }
   if (req.query.city) match["chambers.address.city"] = { $regex: escapeRegex(req.query.city), $options: "i" };
   if (req.query.district) match["chambers.address.state"] = { $regex: escapeRegex(req.query.district), $options: "i" };
   if (req.query.gender) match["personalDetails.gender"] = req.query.gender;
@@ -32,6 +38,12 @@ const getAllDoctors = async (req, res, next) => { try {
     const regex = new RegExp(escapeRegex(search).replace(/\s+/g, "\\s+"), "i");
     match.$or = ["firstName", "middleName", "lastName", "email", "phone"].map((field) => ({ [`personalDetails.${field}`]: regex }));
     match.$or.push({ "professional.department": regex }, { "professional.field": regex }, { "specialization.field": regex });
+    const translations = await Translation.find({ published: true, $or: [{ en: regex }, { bn: regex }] }).select("source").limit(100).lean();
+    for (const { source } of translations) {
+      const translated = new RegExp(escapeRegex(source), "i");
+      match.$or.push({ $and: source.split(/\s+/).map(word => ({ $or: ["firstName", "middleName", "lastName"].map(field => ({ ["personalDetails." + field]: new RegExp(escapeRegex(word), "i") })) })) });
+      match.$or.push(...["personalDetails.firstName", "personalDetails.middleName", "personalDetails.lastName", "professional.department", "professional.field", "specialization.field"].map(field => ({ [field]: translated })));
+    }
     // Every word can match any part of the name, including omitted middle names.
     match.$or.push({ $and: search.split(/\s+/).map(word => ({
       $or: ["firstName", "middleName", "lastName"].map(field => ({

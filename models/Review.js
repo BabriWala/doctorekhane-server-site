@@ -10,6 +10,8 @@ const reviewSchema = new mongoose.Schema({
   comment: { type: String, required: true, trim: true, minlength: 10, maxlength: 2000 },
   visitDate: { type: Date },
   treatmentType: { type: String, trim: true, maxlength: 120 },
+  moderatedBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+  moderatedAt: { type: Date },
   verified: { type: Boolean, default: false },
   status: { type: String, enum: ["pending", "approved", "rejected"], default: "pending", index: true },
   helpfulCount: { type: Number, default: 0, min: 0 },
