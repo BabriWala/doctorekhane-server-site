@@ -19,7 +19,7 @@ const refreshRating = async (type, target) => {
 
 exports.listReviews = (kind) => async (req, res, next) => { try {
   const entry = config[kind];
-  if (!(await entry.Model.exists({ _id: req.params.id }))) return res.status(404).json({ success: false, message: `${entry.type} not found` });
+  if (!(await entry.Model.exists({ _id: req.params.id, [kind === "doctor" ? "professional.status" : "basicInfo.status"]: "Active" }))) return res.status(404).json({ success: false, message: `${entry.type} not found` });
   const page = Math.max(Number(req.query.page) || 1, 1);
   const limit = Math.min(Math.max(Number(req.query.limit) || 10, 1), 50);
   const filter = { targetType: entry.type, target: req.params.id, status: "approved" };
@@ -34,14 +34,14 @@ exports.listReviews = (kind) => async (req, res, next) => { try {
     Review.aggregate([{ $match: { targetType: entry.type, target: targetId, status: "approved" } }, { $group: { _id: null, average: { $avg: "$rating" } } }]),
   ]);
   const average = ratingStats[0]?.average || 0;
-  res.json({ success: true, data: reviews, pagination: { currentPage: page, totalPages: Math.ceil(total / limit), totalItems: total }, summary: { averageRating: Number(average.toFixed(1)), reviewCount: total, distribution: Object.fromEntries([1,2,3,4,5].map((rating) => [rating, distribution.find((item) => item._id === rating)?.count || 0])) } });
+  res.json({ success: true, data: reviews, pagination: { currentPage: page, totalPages: Math.ceil(total / limit), totalItems: total }, summary: { averageRating: Number(average.toFixed(1)), reviewCount: distribution.reduce((sum, item) => sum + item.count, 0), distribution: Object.fromEntries([1,2,3,4,5].map((rating) => [rating, distribution.find((item) => item._id === rating)?.count || 0])) } });
 } catch (error) { next(error); } };
 
 exports.createReview = (kind) => async (req, res, next) => { try {
   const entry = config[kind];
-  if (!(await entry.Model.exists({ _id: req.params.id }))) return res.status(404).json({ success: false, message: `${entry.type} not found` });
+  if (!(await entry.Model.exists({ _id: req.params.id, [kind === "doctor" ? "professional.status" : "basicInfo.status"]: "Active" }))) return res.status(404).json({ success: false, message: `${entry.type} not found` });
   const rating = Number(req.body.rating);
-  if (!Number.isInteger(rating) || rating < 1 || rating > 5 || !req.body.patientName || !req.body.comment || req.body.comment.trim().length < 10) return res.status(400).json({ success: false, message: "Patient name, rating (1-5), and a comment of at least 10 characters are required" });
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5 || typeof req.body.patientName !== "string" || !req.body.patientName.trim() || typeof req.body.comment !== "string" || req.body.comment.trim().length < 10) return res.status(400).json({ success: false, message: "Patient name, rating (1-5), and a comment of at least 10 characters are required" });
   const review = await Review.create({ targetType: entry.type, target: req.params.id, user: req.user?._id || null, patientName: req.body.patientName, rating, title: req.body.title, comment: req.body.comment, visitDate: req.body.visitDate, treatmentType: req.body.treatmentType, verified: false, status: "pending" });
   res.status(201).json({ success: true, message: "Review submitted for moderation", data: review });
 } catch (error) {

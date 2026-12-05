@@ -39,6 +39,7 @@ jobs:
             # Allow shared clinic contact numbers on doctor profiles
             node scripts/allow-shared-doctor-phones.js
 
+            node scripts/migrate-review-index.js
             node scripts/migrate-blog-order.js
             node scripts/hide-demo-content.js
 

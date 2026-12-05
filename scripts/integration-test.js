@@ -99,7 +99,7 @@ async function run() {
     const active=assigned.find(x=>x.status===200).body.data;
     await request(`/ambulance-requests/${active._id}`,'PATCH',{status:'completed'},admin);
     check((await request(`/ambulance/${ambulance._id}`,'DELETE',null,admin)).status === 200, 'admin removes ambulance');
-    const blood = await request('/blood-requests','POST',{patientName:'Test Patient',bloodGroup:'A+',hospital:'Test Hospital',requiredDate:day,contactNumber:'01700000002',urgency:'normal'});
+    const blood = await request('/blood-requests','POST',{patientName:'Test Patient',bloodGroup:'A+',hospital:'Test Hospital',district:'Dhaka',requiredDate:day,contactNumber:'01700000002',urgency:'normal'});
     check(blood.status === 201, 'blood request saved');
     check((await request(`/blood-requests/${blood.body.data._id}`,'PATCH',{status:'matched'},admin)).status === 200, 'admin updates blood request');
     check((await request(`/blood-requests/track?requestNumber=${blood.body.data.requestNumber}&contactNumber=01700000002`)).body.data.status === 'matched', 'patient tracks blood request');
@@ -123,3 +123,4 @@ async function run() {
   } finally { await sandbox.close(); }
 }
 run().catch(error => { console.error(error); process.exitCode=1; });
+

@@ -19,5 +19,5 @@ const reviewSchema = new mongoose.Schema({
 }, { timestamps: true });
 
 reviewSchema.index({ targetType: 1, target: 1, status: 1, createdAt: -1 });
-reviewSchema.index({ user: 1, targetType: 1, target: 1 }, { unique: true, sparse: true });
+reviewSchema.index({ user: 1, targetType: 1, target: 1 }, { unique: true, name: "unique_registered_patient_review", partialFilterExpression: { user: { $type: "objectId" } } });
 module.exports = mongoose.model("Review", reviewSchema);
