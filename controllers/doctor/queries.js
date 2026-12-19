@@ -29,9 +29,9 @@ const getAllDoctors = async (req, res, next) => { try {
   if (Number(req.query.minRating) > 0) match.ratingAverage = { $gte: Number(req.query.minRating) };
   if (req.query.minExperience) match["personalDetails.totalExperience"] = { $gte: Number(req.query.minExperience) };
   if (req.query.minFee || req.query.maxFee) {
-    match["professional.consultationFee"] = {};
-    if (req.query.minFee) match["professional.consultationFee"].$gte = Number(req.query.minFee);
-    if (req.query.maxFee) match["professional.consultationFee"].$lte = Number(req.query.maxFee);
+    match["professional.consultationFeeNew"] = {};
+    if (req.query.minFee) match["professional.consultationFeeNew"].$gte = Number(req.query.minFee);
+    if (req.query.maxFee) match["professional.consultationFeeNew"].$lte = Number(req.query.maxFee);
   }
   if (req.query.search?.trim()) {
     const search = req.query.search.trim();
@@ -55,7 +55,7 @@ const getAllDoctors = async (req, res, next) => { try {
     order: { "professional.order": 1, _id: 1 },
     top: { "professional.order": 1, featured: -1, ratingAverage: -1 },
     rating: { ratingAverage: -1, reviewCount: -1 }, experience: { "personalDetails.totalExperience": -1 },
-    feeLow: { "professional.consultationFee": 1 }, feeHigh: { "professional.consultationFee": -1 }, newest: { createdAt: -1 },
+    feeLow: { "professional.consultationFeeNew": 1 }, feeHigh: { "professional.consultationFeeNew": -1 }, newest: { createdAt: -1 },
   };
   const sort = sortOptions[req.query.sort] || { "professional.order": 1, ratingAverage: -1, createdAt: -1 };
   const [doctors, totalItems] = await Promise.all([
@@ -100,7 +100,7 @@ const getDoctorsByChamberCity = async (req, res, next) => { try {
 } catch (error) { next(error); } };
 
 const sortDoctorsByField = async (req, res, next) => { try {
-  const allowed = ["personalDetails.totalExperience", "professional.consultationFee", "professional.order", "ratingAverage"];
+  const allowed = ["personalDetails.totalExperience", "professional.consultationFeeNew", "professional.order", "ratingAverage"];
   if (!allowed.includes(req.params.field)) return res.status(400).json({ success: false, message: `Invalid sort field. Allowed: ${allowed.join(", ")}` });
   res.json(await Doctor.find({ "professional.status": "Active" }).sort({ [req.params.field]: 1 }));
 } catch (error) { next(error); } };

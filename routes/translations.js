@@ -10,9 +10,20 @@ router.get('/catalog', wrap(async (req, res) => {
   await refreshContentCatalog();
   const config = await service.settings();
   const data = await Translation.find({ $or: [{ scope: 'interface' }, { published: true }] }).select('source en bn -_id').lean();
-  res.set('Cache-Control', 'no-store').json({ enabled: config.enabled, defaultLanguage: config.defaultLanguage, entries: data });
+  res.set('Cache-Control', 'no-store').json({ enabled: config.enabled, defaultLanguage: config.defaultLanguage, periods: config.periods, entries: data });
 }));
 router.use(protect, adminOnly);
+router.get('/periods', wrap(async (req,res) => res.json((await service.settings()).periods)));
+router.put('/periods', wrap(async (req,res) => {
+  const times = req.body.periods;
+  if (!Array.isArray(times) || times.length !== 5 || times.some((v,i) =>
+    typeof v !== 'string' || !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(v) || (i > 0 && times[i-1] >= v)
+  )) return res.status(400).json({message:'Invalid time range'});
+  const settings = await service.settings();
+  settings.periods = times;
+  await settings.save();
+  res.json(settings.periods);
+}));
 router.post('/lookup', wrap(async (req, res) => {
   if (!Array.isArray(req.body.sources) || req.body.sources.length > 200 || req.body.sources.some(s => typeof s !== 'string' || s.length > 50000)) return res.status(400).json({ message: 'Invalid translation fields.' });
   const data = await Translation.find({ key: { $in: req.body.sources.map(service.keyFor) } }).lean();

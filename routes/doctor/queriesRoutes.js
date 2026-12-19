@@ -13,6 +13,11 @@ const router = express.Router();
 // Get all doctors
 router.get("", optionalAuth, getAllDoctors);
 
+const { protect, adminOnly } = require("../../middleware/auth");
+router.get("/departments", protect, adminOnly, async (req,res) => {
+  const values = await require("../../models/Doctor").distinct("professional.department");
+  res.json(values.filter(v=>v?.trim()).sort());
+});
 router.get("/filter-options", getDoctorFilterOptions);
 
 // Search by specialization
