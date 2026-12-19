@@ -5,18 +5,20 @@ const service = require('../services/translation');
 const { locations } = require('../services/translation-groups');
 const { scanContent, refreshContentCatalog } = require('../services/translation-content');
 const wrap = fn => (req, res, next) => Promise.resolve(fn(req, res)).catch(next);
+// Preserve the saved night boundary when reading older five-period schedules.
+const fourPeriods = times => times.length === 5 ? times.filter((_, i) => i !== 3) : times;
 router.get('/catalog', wrap(async (req, res) => {
   await service.ensureSeed();
   await refreshContentCatalog();
   const config = await service.settings();
   const data = await Translation.find({ $or: [{ scope: 'interface' }, { published: true }] }).select('source en bn -_id').lean();
-  res.set('Cache-Control', 'no-store').json({ enabled: config.enabled, defaultLanguage: config.defaultLanguage, periods: config.periods, entries: data });
+  res.set('Cache-Control', 'no-store').json({ enabled: config.enabled, defaultLanguage: config.defaultLanguage, periods: fourPeriods(config.periods), entries: data });
 }));
 router.use(protect, adminOnly);
-router.get('/periods', wrap(async (req,res) => res.json((await service.settings()).periods)));
+router.get('/periods', wrap(async (req,res) => res.json(fourPeriods((await service.settings()).periods))));
 router.put('/periods', wrap(async (req,res) => {
   const times = req.body.periods;
-  if (!Array.isArray(times) || times.length !== 5 || times.some((v,i) =>
+  if (!Array.isArray(times) || times.length !== 4 || times.some((v,i) =>
     typeof v !== 'string' || !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(v) || (i > 0 && times[i-1] >= v)
   )) return res.status(400).json({message:'Invalid time range'});
   const settings = await service.settings();
